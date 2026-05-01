@@ -1,6 +1,17 @@
 # 📄 Research Paper Simplifier
 
-A web-based system for simplifying complex research papers and academic text into easier-to-understand language using a fine-tuned Flan-T5 transformer model. The system supports both direct text input and PDF uploads, and is built with a FastAPI backend and a modern React frontend.
+> **A modern web app for making academic text easy to read.**
+
+![Model Card](https://img.shields.io/badge/model-Flan--T5--Base-blueviolet?style=flat-square)
+![HuggingFace](https://img.shields.io/badge/model%20weights-huggingface-green?logo=huggingface&style=flat-square)
+![Python](https://img.shields.io/badge/backend-FastAPI-blue?logo=fastapi&style=flat-square)
+![Frontend](https://img.shields.io/badge/frontend-React%20%2B%20Vite-61dafb?logo=react&style=flat-square)
+
+---
+
+## ✨ Overview
+
+**Research Paper Simplifier** is a web-based tool that transforms complex academic and research text into clear, easy-to-understand language. Built with a modern React frontend and a FastAPI backend, it leverages a fine-tuned Flan-T5 transformer model for high-quality, length-preserving simplification. Supports both direct text input and PDF uploads.
 
 ---
 
@@ -13,31 +24,20 @@ cd Text_Simplifier
 ```
 
 ### 2. Backend Setup
-
-#### a. Install Python Requirements
 ```bash
 cd backend
 pip install -r requirements.txt
 ```
-
-#### b. Model Placement
-Place your fine-tuned model in the `flan-t5-wikilarge-final/` directory (already included in this repo structure).
-
-#### c. Run the Backend Server
+- Place your fine-tuned model in `flan-t5-wikilarge-final/` or download from [Hugging Face](https://huggingface.co/ujjawal001/ResearchPaper_Simplifier)
+- Start the backend:
 ```bash
 uvicorn main:app --reload
 ```
 
 ### 3. Frontend Setup
-
-#### a. Install Node.js Requirements
 ```bash
 cd ../frontend
 npm install
-```
-
-#### b. Start the Frontend
-```bash
 npm run dev
 ```
 
@@ -45,11 +45,12 @@ npm run dev
 
 ## 🖥️ Features
 
-- **Text Simplification**: Paste or type text and get a simplified version.
-- **PDF Upload**: Upload research papers in PDF format for automatic text extraction and simplification.
-- **Length-Preserving**: Attempts to preserve the structure and length of the input, not just summarize.
-- **Modern UI**: Built with React, Vite, and TypeScript for a fast and responsive experience.
-- **CUDA/CPU Support**: Automatically uses GPU if available, otherwise falls back to CPU.
+- 🌟 **Paragraph-wise Simplification**: Preserves structure, not just summary.
+- 📄 **PDF Upload**: Drag & drop research papers for instant simplification.
+- 📝 **Text Input**: Paste or type academic text.
+- 🎨 **Modern UI**: Responsive, animated, and dark-themed.
+- ⚡ **FastAPI + React**: Lightning-fast backend and frontend.
+- 🖥️ **CUDA/CPU Support**: Uses GPU if available.
 
 ---
 
@@ -61,10 +62,6 @@ Text_Simplifier/
 │   ├── main.py                # FastAPI backend
 │   ├── requirements.txt       # Python dependencies
 │   └── flan-t5-wikilarge-final/ # Model files
-│       ├── config.json
-│       ├── model.safetensors
-│       ├── tokenizer.json
-│       └── tokenizer_config.json
 ├── frontend/
 │   ├── src/
 │   │   ├── App.tsx           # Main React app
@@ -94,11 +91,36 @@ Text_Simplifier/
 ## 💻 Frontend Details
 
 - **Framework**: React (Vite, TypeScript)
+- **UI**: Responsive, animated, and dark-themed
 - **Features**:
     - Text input and output
     - PDF upload
     - Loading and error states
-    - Responsive, modern UI
+    - Modern, accessible design
+
+---
+
+## 🤗 Model Details & Training
+
+- **Base Model**: [google/flan-t5-base](https://huggingface.co/google/flan-t5-base)
+- **Fine-tuned Dataset**: [WikiLarge](https://huggingface.co/datasets/bogdancazan/wikilarge-text-simplification)
+- **Fine-tuning**: 5 epochs on WikiLarge (complex/simple Wikipedia pairs), NVIDIA 6GB GPU, Hugging Face `transformers`.
+- **Model Weights**: [ResearchPaper_Simplifier on Hugging Face](https://huggingface.co/ujjawal001/ResearchPaper_Simplifier)
+
+---
+
+## 📊 Best Model Evaluation
+
+| Metric   | Value  |
+|----------|--------|
+| ROUGE-1  | 0.6380 |
+| ROUGE-2  | 0.4824 |
+| ROUGE-L  | 0.6016 |
+| BLEU     | 42.30  |
+| Train Loss | 2.3785 |
+| Val Loss   | 2.3853 |
+
+> **Interpretation:** The model achieves strong simplification, rewriting complex academic sentences while preserving meaning and structure.
 
 ---
 
@@ -142,38 +164,13 @@ print(f"Simplified: {result}")
 
 ---
 
-## 📊 Model Performance
-
-The model was trained for 5 epochs, with the best performance observed around epoch 1, showing a good balance between generalization and fitting.
-
-### Evaluation Metrics (Epoch-by-Epoch)
-
-| Epoch | Training Loss | Validation Loss | ROUGE-1 | ROUGE-2 | ROUGE-L | BLEU    |
-|-------|---------------|-----------------|---------|---------|---------|---------|
-| 0     | 2.5404        | 2.4314          | 0.6331  | 0.4764  | 0.5969  | 41.94   |
-| 1     | 2.3785        | 2.3853          | 0.6380  | 0.4824  | 0.6016  | 42.30   |
-| 2     | 2.3075        | 2.3586          | 0.6339  | 0.4784  | 0.5980  | 41.22   |
-| 4     | 2.2078        | 2.3491          | 0.6350  | 0.4805  | 0.5997  | 41.31   |
-
-### Final Training Metrics
-
-After 5 epochs, the final training metrics were as follows:
-
-- **Epoch**: 4.9997
-- **Training Loss**: 2.3783
-- **Training Runtime**: 6h 50m 43.34s
-- **Training Samples per Second**: 27.179
-- **Total FLOPs**: 74499755GF
-
----
-
 ## ⚙️ Training Details
 
 | Setting      | Value                                   |
 |--------------|-----------------------------------------|
 | Base Model   | google/flan-t5-base                     |
 | Dataset      | bogdancazan/wikilarge-text-simplification |
-| Epochs       | 5 (best at Epoch 3)                     |
+| Epochs       | 5 (best at Epoch 1)                     |
 | Learning Rate| 5e-4                                    |
 | Batch Size   | 8 (effective 32 with grad accum)        |
 | Precision    | float32                                 |
